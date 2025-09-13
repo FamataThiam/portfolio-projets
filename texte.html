@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Navbar + Recherche + Popup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in { animation: fade-in .25s ease-out }
+    @keyframes fade-in { from {opacity:0; transform:scale(.98)} to {opacity:1; transform:scale(1)} }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white/90 backdrop-blur shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2">
+          <!-- Icône logo -->
+          <svg class="w-7 h-7 text-indigo-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm1 17.93V20a1 1 0 0 1-2 0v-.07A8.013 8.013 0 0 1 4.07 13H4a1 1 0 0 1 0-2h.07A8.013 8.013 0 0 1 11 4.07V4a1 1 0 0 1 2 0v.07A8.013 8.013 0 0 1 19.93 11H20a1 1 0 0 1 0 2h-.07A8.013 8.013 0 0 1 13 19.93Z"/>
+          </svg>
+          <span class="text-lg font-semibold text-gray-900">MonLogo</span>
+        </a>
+
+        <!-- Menu centré -->
+        <div class="relative hidden md:block">
+          <ul id="navMenu" class="flex items-center gap-2">
+            <!-- L’élément “cadre” qui se déplace -->
+            <span id="navHighlighter"
+                  class="absolute -z-10 h-9 rounded-xl border border-indigo-500/40 ring-2 ring-indigo-500/10 transition-all duration-300 ease-in-out"
+                  style="opacity:0;"></span>
+
+            <li><a href="#" data-tab="Accueil"  class="nav-link px-3 py-2 rounded-xl text-gray-600 hover:text-indigo-600 transition">Accueil</a></li>
+            <li><a href="#" data-tab="À propos" class="nav-link px-3 py-2 rounded-xl text-gray-600 hover:text-indigo-600 transition">À propos</a></li>
+            <li><a href="#" data-tab="Services" class="nav-link px-3 py-2 rounded-xl text-gray-600 hover:text-indigo-600 transition">Services</a></li>
+            <li><a href="#" data-tab="Contact"  class="nav-link px-3 py-2 rounded-xl text-gray-600 hover:text-indigo-600 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Recherche + Déconnexion -->
+        <div class="flex items-center gap-3">
+          <!-- Barre de recherche dépliable -->
+          <div id="search" class="flex items-center gap-2 w-12 overflow-hidden rounded-full border border-gray-200 bg-white shadow-sm transition-all duration-500 focus-within:w-[26rem]">
+            <!-- Bouton loupe -->
+            <button id="btnToggle" class="p-2 text-gray-500 hover:text-indigo-600" aria-label="Ouvrir la recherche">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 21l-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>
+              </svg>
+            </button>
+
+            <!-- Input -->
+            <input id="q" type="text" placeholder="Rechercher..."
+                   class="w-0 opacity-0 flex-1 bg-transparent text-sm text-gray-700 placeholder-gray-400 outline-none transition-all duration-300 focus:w-full focus:opacity-100">
+
+            <!-- Lancer recherche -->
+            <button id="btnGo" class="mr-1 hidden md:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-indigo-600 rounded-full hover:bg-indigo-700 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M14.752 11.168l-4.197-2.42A1 1 0 0 0 9 9.618v4.764a1 1 0 0 0 1.555.832l4.197-2.42a1 1 0 0 0 0-1.726z"/>
+              </svg>
+              Rechercher
+            </button>
+
+            <!-- Fermer barre -->
+            <button id="btnClose" class="p-2 text-gray-400 hover:text-gray-600" aria-label="Replier">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bouton Déconnexion -->
+          <button class="inline-flex items-center gap-2 rounded-full bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/>
+            </svg>
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MODAL (popup résultat) -->
+  <div id="overlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"></div>
+
+  <div id="modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl fade-in">
+      <div class="mb-4 flex items-center justify-between border-b pb-3">
+        <h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900">
+          <svg class="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>
+          </svg>
+          Résultat de la recherche
+        </h3>
+        <button id="closeModal" class="text-gray-400 hover:text-gray-600" aria-label="Fermer">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="result" class="space-y-2 text-gray-700"></div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="closeModal2" class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 transition">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    /* ===== Données d'exemple (remplace par les tiennes) ===== */
+    const items = ["Java", "JavaScript", "Python", "PHP", "C", "C++", "C#", "Go", "HTML", "CSS", "TypeScript", "SQL", "Ruby", "Kotlin", "Swift"];
+
+    /* ===== Sélecteurs ===== */
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navHighlighter = document.getElementById('navHighlighter');
+
+    const search   = document.getElementById('search');
+    const btnToggle= document.getElementById('btnToggle');
+    const btnGo    = document.getElementById('btnGo');
+    const btnClose = document.getElementById('btnClose');
+    const input    = document.getElementById('q');
+
+    const overlay  = document.getElementById('overlay');
+    const modal    = document.getElementById('modal');
+    const closeModal  = document.getElementById('closeModal');
+    const closeModal2 = document.getElementById('closeModal2');
+    const resultEl = document.getElementById('result');
+
+    /* ===== Cadre / Couleur onglet actif ===== */
+    function activateTab(el){
+      navLinks.forEach(a=>{
+        a.classList.remove('text-indigo-600','bg-indigo-50');
+        a.classList.add('text-gray-600');
+      });
+      el.classList.remove('text-gray-600');
+      el.classList.add('text-indigo-600','bg-indigo-50');
+
+      const rect = el.getBoundingClientRect();
+      const parentRect = el.parentElement.getBoundingClientRect();
+      navHighlighter.style.opacity = '1';
+      navHighlighter.style.width = rect.width + 'px';
+      navHighlighter.style.transform = `translateX(${rect.left - parentRect.left}px)`;
+    }
+    // Initialisation sur "Accueil"
+    activateTab(navLinks[0]);
+    navLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); activateTab(a); }));
+
+    /* ===== Barre de recherche dépliable (identique en logique) ===== */
+    function openSearch(){
+      search.classList.add('w-[26rem]');
+      input.classList.add('w-full','opacity-100');
+      input.focus();
+    }
+    function closeSearch(){
+      search.classList.remove('w-[26rem]');
+      input.classList.remove('w-full','opacity-100');
+      input.value = '';
+    }
+
+    btnToggle.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      if (!search.classList.contains('w-[26rem]')) openSearch(); else input.focus();
+    });
+    btnClose.addEventListener('click', (e)=>{ e.stopPropagation(); closeSearch(); });
+
+    // Fermer en cliquant dehors
+    document.addEventListener('click', (e)=>{
+      if (!search.contains(e.target) && !modal.contains(e.target)) closeSearch();
+    });
+
+    // Clavier
+    input.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter') performSearch();
+      if (e.key === 'Escape'){ closeSearch(); hidePopup(); }
+    });
+
+    btnGo.addEventListener('click', performSearch);
+
+    /* ===== Popup (modal) ===== */
+    function showPopup(html){
+      resultEl.innerHTML = html;
+      overlay.classList.remove('hidden');
+      modal.classList.remove('hidden');
+    }
+    function hidePopup(){
+      overlay.classList.add('hidden');
+      modal.classList.add('hidden');
+    }
+    closeModal.addEventListener('click', hidePopup);
+    closeModal2.addEventListener('click', hidePopup);
+    overlay.addEventListener('click', hidePopup);
+
+    /* ===== Recherche ===== */
+    function performSearch(){
+      const query = input.value.trim().toLowerCase();
+
+      // Comme demandé : si champ vide OU aucun match -> "No found"
+      if (!query){
+        showPopup(`<div class="flex items-center gap-3 rounded-lg bg-red-50 px-3 py-2 text-red-700">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 9v2m0 4h.01M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+          </svg>
+          <span>No found</span>
+        </div>`);
+        return;
+      }
+
+      const matches = items.filter(it => it.toLowerCase().includes(query));
+      if (matches.length === 0){
+        showPopup(`<div class="flex items-center gap-3 rounded-lg bg-red-50 px-3 py-2 text-red-700">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 9v2m0 4h.01M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+          </svg>
+          <span>No found</span>
+        </div>`);
+      } else {
+        const chips = matches.map(m => `<span class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-1 text-sm font-medium text-indigo-700">${escapeHtml(m)}</span>`).join(' ');
+        showPopup(`
+          <div class="text-sm text-gray-600 mb-2"><strong>${matches.length}</strong> résultat(s) :</div>
+          <div class="flex flex-wrap gap-2">${chips}</div>
+        `);
+      }
+    }
+
+    // Sécurité XSS pour l’affichage
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+  </script>
+</body>
+</html>
